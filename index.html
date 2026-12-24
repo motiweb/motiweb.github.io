@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON-LD Şema Şablonları, Kopyalanmaya Hazır 7 Örnek | Motiweb</title>
+<meta name="description" content="Organization, LocalBusiness, Service, Product, Article, BreadcrumbList ve FAQPage için Türkçe açıklamalı, kopyalanmaya hazır JSON-LD şema şablonları.">
+<link rel="canonical" href="https://motiweb.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JSON-LD Şema Şablonları, Kopyalanmaya Hazır 7 Örnek">
+<meta property="og:description" content="Türkçe açıklamalı, kopyalanmaya hazır 7 JSON-LD şema şablonu.">
+<meta property="og:url" content="https://motiweb.github.io/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="marka" href="https://motiweb.com/">Motiweb</a>
+<nav aria-label="Sayfa içi">
+<a href="#sablonlar">Şablonlar</a>
+<a href="#kontrol">Kontrol Adımları</a>
+<a href="#hatalar">Sık Hatalar</a>
+</nav>
+</header>
+<main>
+<h1>JSON-LD Şema Şablonları</h1>
+<p>Bu sayfadaki JSON-LD şema şablonları, kopyalanıp alan adı ve işletme bilgileri değiştirilerek doğrudan kullanılabilir. Şablonları <a href="https://motiweb.com/">Motiweb</a> ekibi, müşteri projelerinde uyguladığı yapılardan sadeleştirerek hazırladı.</p>
+<p>Her şablon sayfanın <code>head</code> bölümüne ya da gövdenin sonuna tek bir <code>script type="application/ld+json"</code> etiketi içinde eklenir. Örneklerdeki <code>example.com</code> adresleri ve örnek değerler kendi sitenizin bilgileriyle değiştirilmelidir.</p>
+
+<h2 id="sablonlar">Kopyalanmaya Hazır Yapısal Veri Şablonları</h2>
+<p>Aşağıdaki yedi tür, kurumsal sitelerin ve e-ticaret sitelerinin büyük bölümünün ihtiyacını karşılar. Sayfada görünmeyen bir bilgi şemaya yazılmamalıdır.</p>
+
+<h3 id="organization">Organization</h3>
+<p>Ana sayfada bir kez kullanılır. Markanın adını, logosunu ve resmi sosyal hesaplarını arama motorlarına ve yapay zeka asistanlarına tanıtır.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.example.com/#organization",
+  "name": "Örnek Firma",
+  "url": "https://www.example.com/",
+  "logo": "https://www.example.com/logo.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+90-312-000-00-00",
+    "contactType": "customer service",
+    "availableLanguage": ["Turkish", "English"]
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/ornek-firma",
+    "https://www.instagram.com/ornekfirma"
+  ]
+}</code></pre>
+
+<h3 id="localbusiness">LocalBusiness</h3>
+<p>Fiziksel adresi ya da hizmet bölgesi olan işletmeler içindir. Adres, telefon ve çalışma saatleri Google İşletme Profili ile birebir aynı yazılmalıdır.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.example.com/#localbusiness",
+  "name": "Örnek Firma",
+  "image": "https://www.example.com/isletme.jpg",
+  "url": "https://www.example.com/",
+  "telephone": "+90-312-000-00-00",
+  "priceRange": "₺₺",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Örnek Cad. No 1",
+    "addressLocality": "Çankaya",
+    "addressRegion": "Ankara",
+    "postalCode": "06000",
+    "addressCountry": "TR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.9208,
+    "longitude": 32.8541
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ]
+}</code></pre>
+
+<h3 id="service">Service</h3>
+<p>Hizmet sayfalarında kullanılır. Hizmeti kimin verdiği <code>provider</code> alanında Organization kimliğine bağlanır, böylece sayfalar arasında tek bir marka varlığı oluşur.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Halı Yıkama",
+  "serviceType": "Halı yıkama hizmeti",
+  "description": "Adresten alınan halıların yıkanıp kurutularak teslim edildiği hizmet.",
+  "url": "https://www.example.com/hali-yikama/",
+  "provider": {
+    "@id": "https://www.example.com/#organization"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Ankara"
+  }
+}</code></pre>
+
+<h3 id="product">Product</h3>
+<p>Ürün sayfaları içindir. Fiyat, para birimi ve stok durumu sayfada görünen değerlerle ve Merchant Center ürün feed'iyle aynı olmalıdır.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Deri Kartlık",
+  "image": ["https://www.example.com/urun/deri-kartlik.jpg"],
+  "description": "El yapımı hakiki deri kartlık.",
+  "sku": "DK-001",
+  "brand": {
+    "@type": "Brand",
+    "name": "Örnek Marka"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.example.com/urun/deri-kartlik/",
+    "priceCurrency": "TRY",
+    "price": "750.00",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}</code></pre>
+
+<h3 id="article">Article</h3>
+<p>Blog yazıları ve rehberler içindir. Yazar bir kişi olarak tanımlanır ve yazar sayfasına bağlanır. Hizmet sayfalarına Article şeması eklenmez.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Yazı Başlığı",
+  "image": ["https://www.example.com/blog/kapak.jpg"],
+  "datePublished": "2026-01-15T09:00:00+03:00",
+  "dateModified": "2026-02-01T10:30:00+03:00",
+  "author": {
+    "@type": "Person",
+    "name": "Yazar Adı",
+    "url": "https://www.example.com/yazar/yazar-adi/"
+  },
+  "publisher": {
+    "@id": "https://www.example.com/#organization"
+  },
+  "mainEntityOfPage": "https://www.example.com/blog/yazi-basligi/"
+}</code></pre>
+
+<h3 id="breadcrumblist">BreadcrumbList</h3>
+<p>Ana sayfa dışındaki bütün sayfalarda kullanılabilir. Sıra, sayfada görünen gezinti yoluyla aynı olmalıdır.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Ana Sayfa",
+      "item": "https://www.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hizmetler",
+      "item": "https://www.example.com/hizmetler/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Halı Yıkama"
+    }
+  ]
+}</code></pre>
+
+<h3 id="faqpage">FAQPage</h3>
+<p>Soru ve cevapların sayfada açıkça göründüğü bölümler içindir. Google bu türde zengin sonucu sınırlı gösterir, yine de soru cevap yapısı yapay zeka aramalarının içeriği doğru okumasına yardım eder.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Halı yıkama kaç gün sürer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Halılar adresten alındıktan sonra ortalama 3 gün içinde teslim edilir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Servis ücreti var mı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adresten alma ve teslim etme ücretsizdir."
+      }
+    }
+  ]
+}</code></pre>
+
+<h2 id="kontrol">Yayın Öncesi Kontrol Adımları</h2>
+<p>Şema eklendikten sonra dört kısa kontrol, hataların büyük bölümünü yayına çıkmadan yakalar.</p>
+<ol>
+<li>Kodu Google Zengin Sonuçlar Testi ile sınayın ve hata satırı kalmadığını görün.</li>
+<li>Schema.org doğrulayıcısında tür ve alan adlarının doğru yazıldığını kontrol edin.</li>
+<li>Şemadaki her değerin (fiyat, adres, telefon, puan) sayfada da aynı biçimde göründüğünü karşılaştırın.</li>
+<li>Yayından birkaç gün sonra Search Console geliştirmeler raporlarına bakın.</li>
+</ol>
+
+<h2 id="hatalar">Sık Yapılan Şema Hataları</h2>
+<ul>
+<li>Sayfada bulunmayan yorum puanını ya da fiyatı şemaya yazmak.</li>
+<li>Aynı sayfaya eklenti ve tema üzerinden iki ayrı Organization bloğu basmak.</li>
+<li>Hizmet sayfasına Article, blog yazısına Product eklemek.</li>
+<li>Para birimini TL olarak yazmak. Doğru kod TRY biçimindedir.</li>
+<li>Tarihleri saat dilimi olmadan girmek.</li>
+<li>Son öğeden sonra virgül bırakmak. JSON bu durumda geçersiz olur.</li>
+</ul>
+
+<h2 id="kullanim">Kullanım Koşulları</h2>
+<p>Şablonlar ücretsizdir, ticari projeler dahil her sitede serbestçe kullanılabilir. Kaynak dosyalar <a href="https://github.com/motiweb/motiweb.github.io">GitHub deposunda</a> yer alır, düzeltme önerileri oradan iletilebilir.</p>
+</main>
+<aside>
+<p class="kutu-baslik">Şemanın ötesinde destek gerekirse</p>
+<p>Yapısal veri, teknik SEO çalışmasının yalnızca bir parçasıdır. Site genelinde tarama, içerik ve otorite tarafını birlikte ele alan <a href="https://motiweb.com/seo-ajansi/">SEO hizmeti</a> ve yapay zeka aramalarında görünürlük için <a href="https://motiweb.com/geo-ajansi/">GEO hizmeti</a> sayfalarında Motiweb'in çalışma kapsamı yer alır.</p>
+</aside>
+<footer>
+<p>Hazırlayan <a href="https://motiweb.com/">Motiweb Dijital Pazarlama Ajansı</a>, Ankara</p>
+</footer>
+</body>
+</html>
